@@ -250,6 +250,14 @@ html:not(.js) :is(.theme-toggle, .menu-toggle) { display: none; }
 @container page (max-width: 48rem) {
   .lead > .links { flex-direction: column; align-items: start; row-gap: 0; }
 }
+@container page (width > 48rem) {
+  .project-index { column-gap: 24px; }
+  .project-index .arrow { display: none; }
+}
+@container page (48rem < width < 60rem) {
+  .project-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .project-index a { justify-self: start; }
+}
 .inline .arrow, .primary .arrow { transition: transform var(--ease); }
 
 /* Shared vertical rhythm and two-column spreads */

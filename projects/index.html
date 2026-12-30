@@ -69,10 +69,12 @@
 </header>
   <main class="wrap" id="main" tabindex="-1"><header class="lead">
     <h1>Projects</h1>
-    <div class="links">
+    <nav class="links project-index" aria-label="Project index">
       <a class="inline cta" href="#agentlab"><span>AgentLab</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="inline cta" href="#spanfold"><span>Spanfold</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="inline cta" href="#context-budget"><span>Context Budget</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="inline cta" href="#rag-engineering"><span>RAG Engineering System</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
@@ -83,7 +85,7 @@
      aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="inline cta" href="#repo-guide"><span>Repo Guide</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-    </div>
+    </nav>
   </header>
   <article class="panel layout" id="agentlab">
     <div><div class="cap"><span>AgentLab</span><i class="divider" aria-hidden="true"></i>TypeScript · MIT</div>
@@ -121,6 +123,26 @@
         <a class="inline" href="https://github.com/gjmhandsome/spanfold"><span>Source and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="/writing/#overlapping-spans"><span>Design note</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </article><article class="panel layout" id="context-budget">
+    <div><div class="cap"><span>Context Budget</span><i class="divider" aria-hidden="true"></i>JavaScript · MIT</div>
+      <h2 class="question">Which evidence fits the request?</h2>
+      <p class="intro">Choose complete Markdown sections under a UTF-8 byte limit. Pin the evidence that matters, adjust priorities and inspect the exact text before exporting.</p>
+      <a class="inline cta" href="https://gjmhandsome.github.io/context-budget/"><span>Open Context Budget</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="stack">
+      <ol role="list" class="steps"><li><span class="num" aria-hidden="true">01</span><div><h3>Adjust</h3><p>Set the limit to 350 B. The policy disappears from the proposed review.</p></div></li><li><span class="num" aria-hidden="true">02</span><div><h3>Pin</h3><p>Pin Hold policy. Now the request, policy and test take 349 B, leaving the code out.</p></div></li><li><span class="num" aria-hidden="true">03</span><div><h3>Compare</h3><p>Raise the limit to 361 B. The request, policy and proposed check now fit together.</p></div></li></ol>
+      <p>The sample uses a fictional library policy. The tool counts Markdown bytes. A model tokenizer or JSON wrapper will measure a different quantity.</p>
+      <p>From the repository root with Node.js 22.14 or later, run <code>node cli.mjs docs/example.json --report</code>.</p>
+      <div class="links">
+        <a class="inline" href="https://github.com/gjmhandsome/context-budget"><span>Source and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="/writing/#eleven-more-bytes"><span>Design note</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
