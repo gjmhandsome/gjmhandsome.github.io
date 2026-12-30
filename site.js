@@ -73,4 +73,5 @@
     layout();
     root.classList.add('js');
     header.setAttribute('data-ready', '');
+    requestAnimationFrame(() => requestAnimationFrame(() => root.setAttribute('data-interactive', '')));
 })();

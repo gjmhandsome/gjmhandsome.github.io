@@ -125,6 +125,8 @@ summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 a, button, summary {
   touch-action: manipulation;
+}
+html[data-interactive] :is(a, button, summary) {
   transition: background-color var(--ease), color var(--ease);
 }
 
@@ -243,8 +245,11 @@ html:not(.js) :is(.theme-toggle, .menu-toggle) { display: none; }
 .inline span { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 .links { gap: 8px 32px; }
 .hero .primary, .cta { margin-block-start: 24px; }
-.intro + .links { margin-block-start: 24px; }
-.intro + .links > .cta { margin-block-start: 0; }
+.intro + .links, .lead > .links { margin-block-start: 24px; }
+.intro + .links > .cta, .lead > .links > .cta { margin-block-start: 0; }
+@container page (max-width: 48rem) {
+  .lead > .links { flex-direction: column; align-items: start; row-gap: 0; }
+}
 .inline .arrow, .primary .arrow { transition: transform var(--ease); }
 
 /* Shared vertical rhythm and two-column spreads */
