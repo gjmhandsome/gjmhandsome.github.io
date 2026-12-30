@@ -65,7 +65,45 @@
     </button>
   </div>
 </header>
-  <main class="wrap" id="main" tabindex="-1"><header class="lead"><h1>Writing</h1><p class="intro">Notes on the engineering decisions behind AI tools.</p></header><article class="panel" id="two-valid-traces" data-note><div class="narrow">
+  <main class="wrap" id="main" tabindex="-1"><header class="lead"><h1>Writing</h1><p class="intro">Notes on the engineering decisions behind AI tools.</p></header><article class="panel" id="six-out-of-twelve" data-note><div class="narrow">
+      <div class="cap"><span>Experiment</span><i class="divider" aria-hidden="true"></i>Galen · 30 Dec 2026</div>
+      <h2 id="six-out-of-twelve-title"><a class="story-title" href="/writing/six-out-of-twelve/">Six answers changed. The score stayed at 6/12.</a></h2>
+      <p class="intro">A stricter retrieval rule stopped three unsupported answers and lost three good citations. Which version would you ship?</p>
+      <details class="excerpt">
+        <summary aria-describedby="six-out-of-twelve-title"><span class="show">Read here</span><span class="hide">Close article</span></summary>
+        <div class="prose"><p>“How can I write the result to an encrypted output file?” The Leafnote manual explains how to choose an output file. It says nothing about encryption. My retrieval system still quoted that passage as an answer.</p>
+<p>I tried a simple fix. The original rule accepted a passage if it covered more than half the distinct search terms. The new rule required all of them. The missing word “encrypted” now caused a refusal.</p>
+<p>Then I tried “How can I export Markdown instead of the default JSON?” The manual gives the exact command. It leaves out “instead”. The same rule rejected a good answer.</p>
+<p>Before comparing the rules, I committed twelve questions and their labels. Eight pointed to a specific line in one of two editions of a fictional manual. Four asked about details that the selected edition did not document. For those four, a refusal was the right response.</p>
+<table class="trace-sample">
+    <caption>Same questions, different errors</caption>
+    <thead><tr><th scope="col">Check</th><th scope="col">Majority</th><th scope="col">All terms</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Correct first citation</th><td>5/8</td><td>2/8</td></tr>
+      <tr><th scope="row">Correct refusal</th><td>1/4</td><td>4/4</td></tr>
+      <tr><th scope="row">Total correct</th><td>6/12</td><td>6/12</td></tr>
+    </tbody>
+  </table>
+<p>I also ran cosine similarity alone against the original weighted score. Both ranked the target passage first for all eight answerable questions. Retrieval had already found the right evidence. The acceptance rule determined whether a reader got to see it.</p>
+<p>I exported the first cited body line or a refusal for each question and compared the results by ID. The stricter rule stopped unsupported responses about encryption, sorting and embedded images. It lost the correct passages for changing the format, finding the output file and previewing a selection.</p>
+<p>I kept the original default and made missing terms visible in the inspector. The strict rule is available as an option. A team that considers an unsupported answer much more costly than a refusal could make a different choice. The overall score cannot make that choice for them.</p>
+<p>This experiment used a small, familiar corpus and the same authoring process for the manuals and questions. An exact line match checks the origin of a quotation. It cannot prove an answer addresses every condition. No language model was involved.</p><div class="links">
+      <a class="inline" href="https://github.com/gjmhandsome/rag-engineering/commit/deb5b064a5ee0e2a6ffa9188b77b44b4aa0f8016"><span>Frozen questions</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="inline" href="https://github.com/gjmhandsome/rag-engineering/tree/7a2c62a0ce82b6208de861532c08042dbeabb808/experiments/holdout"><span>Reproduce the results</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="inline" href="https://github.com/gjmhandsome/llm-evaluation/blob/b5d17dfd43080160760a2810d228e407dcdee287/docs/compare.md"><span>Compare by case ID</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="inline" href="/projects/#rag-engineering"><span>Explore the retriever</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div></div>
+      </details>
+    </div></article>
+<article class="panel" id="two-valid-traces" data-note><div class="narrow">
       <div class="cap"><span>Experiment</span><i class="divider" aria-hidden="true"></i>Galen · 30 Dec 2026</div>
       <h2 id="two-valid-traces-title"><a class="story-title" href="/writing/two-valid-traces/">Two valid traces can disagree on line seven</a></h2>
       <p class="intro">Eight of 100 AgentLab traces differed from their reference. All 100 followed the approval rules.</p>
@@ -96,6 +134,9 @@
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       <a class="inline" href="/projects/#handoff"><span>Replay both decisions</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="inline" href="/trace-review/"><span>Inspect the altered trace</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div></div>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8k4JszixZ8xsd3f5EeXzYNgIdtvUoD2rxS4f6ixRrg4='; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Six answers changed. The score stayed at 6/12. · Galen</title>
+  <meta name="author" content="Galen">
+  <meta name="description" content="A stricter retrieval rule stopped three unsupported answers and lost three good citations. Which version would you ship?">
+  <link rel="canonical" href="https://gjmhandsome.github.io/writing/six-out-of-twelve/">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-30T23:46:16+08:00">
+  <meta property="og:title" content="Six answers changed. The score stayed at 6/12. · Galen">
+  <meta property="og:description" content="A stricter retrieval rule stopped three unsupported answers and lost three good citations. Which version would you ship?">
+  <meta property="og:url" content="https://gjmhandsome.github.io/writing/six-out-of-twelve/">
+  <meta property="og:image" content="https://gjmhandsome.github.io/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Engineer with a blue ribbon connecting three points">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!document.querySelector('.site-header[data-ready]')) root.classList.remove('js');
+  });
+  try {
+    const saved = localStorage.getItem('portfolio-theme');
+    if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+  } catch {}
+})();</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Galen, home">
+      <svg aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 64 64"><path fill="currentColor" d="M18 4H45L35 17H24L16 25V42L22 48H43V34L57 27V51L48 60H16L2 46V21ZM47.5 4H51L41 17H37.5ZM53.5 4H57L47 17H43.5ZM59.5 4H63L53 17H49.5Z"/><path fill="var(--accent)" d="M28 27H57L49.5 37H20.5Z"/></svg><span>Galen</span>
+    </a>
+    <nav class="site-nav" id="main-nav" aria-label="Main"><a href="/projects/">Projects</a>
+<a href="/ai-engineering/">AI Engineering</a>
+<a href="/open-source/">Open Source</a>
+<a href="/writing/" aria-current="location">Writing</a>
+<a href="/about/">About</a>
+<a href="/contact/">Contact</a></nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M21 13.15A9 9 0 0 1 10.85 3a9.15 9.15 0 1 0 10.15 10.15Z"/></svg>
+      <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+    </button>
+    <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
+      <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M3 8h18M3 16h18"/></svg>
+      <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M5 5l14 14M5 19 19 5"/></svg>
+    </button>
+  </div>
+</header>
+  <main class="wrap" id="main" tabindex="-1"><article class="story narrow">
+    <header class="lead">
+      <div class="cap"><span>Experiment</span><i class="divider" aria-hidden="true"></i>Galen · 30 Dec 2026</div>
+      <h1>Six answers changed. The score stayed at 6/12.</h1>
+      <p class="intro">A stricter retrieval rule stopped three unsupported answers and lost three good citations. Which version would you ship?</p>
+    </header>
+    <div class="prose"><p>“How can I write the result to an encrypted output file?” The Leafnote manual explains how to choose an output file. It says nothing about encryption. My retrieval system still quoted that passage as an answer.</p>
+<p>I tried a simple fix. The original rule accepted a passage if it covered more than half the distinct search terms. The new rule required all of them. The missing word “encrypted” now caused a refusal.</p>
+<p>Then I tried “How can I export Markdown instead of the default JSON?” The manual gives the exact command. It leaves out “instead”. The same rule rejected a good answer.</p>
+<p>Before comparing the rules, I committed twelve questions and their labels. Eight pointed to a specific line in one of two editions of a fictional manual. Four asked about details that the selected edition did not document. For those four, a refusal was the right response.</p>
+<table class="trace-sample">
+    <caption>Same questions, different errors</caption>
+    <thead><tr><th scope="col">Check</th><th scope="col">Majority</th><th scope="col">All terms</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Correct first citation</th><td>5/8</td><td>2/8</td></tr>
+      <tr><th scope="row">Correct refusal</th><td>1/4</td><td>4/4</td></tr>
+      <tr><th scope="row">Total correct</th><td>6/12</td><td>6/12</td></tr>
+    </tbody>
+  </table>
+<p>I also ran cosine similarity alone against the original weighted score. Both ranked the target passage first for all eight answerable questions. Retrieval had already found the right evidence. The acceptance rule determined whether a reader got to see it.</p>
+<p>I exported the first cited body line or a refusal for each question and compared the results by ID. The stricter rule stopped unsupported responses about encryption, sorting and embedded images. It lost the correct passages for changing the format, finding the output file and previewing a selection.</p>
+<p>I kept the original default and made missing terms visible in the inspector. The strict rule is available as an option. A team that considers an unsupported answer much more costly than a refusal could make a different choice. The overall score cannot make that choice for them.</p>
+<p>This experiment used a small, familiar corpus and the same authoring process for the manuals and questions. An exact line match checks the origin of a quotation. It cannot prove an answer addresses every condition. No language model was involved.</p><div class="links">
+      <a class="inline" href="https://github.com/gjmhandsome/rag-engineering/commit/deb5b064a5ee0e2a6ffa9188b77b44b4aa0f8016"><span>Frozen questions</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="inline" href="https://github.com/gjmhandsome/rag-engineering/tree/7a2c62a0ce82b6208de861532c08042dbeabb808/experiments/holdout"><span>Reproduce the results</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="inline" href="https://github.com/gjmhandsome/llm-evaluation/blob/b5d17dfd43080160760a2810d228e407dcdee287/docs/compare.md"><span>Compare by case ID</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="inline" href="/projects/#rag-engineering"><span>Explore the retriever</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div></div>
+    <div class="panel"><a class="inline" href="/writing/"><span>All engineering notes</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+  <footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Build intelligent systems. Turn ideas into reality.</p>
+    <a href="#top">Back to top <svg class="icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+</body>
+</html>

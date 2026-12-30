@@ -160,15 +160,15 @@
   </article><article class="panel layout" id="context-budget">
     <div><div class="cap"><span>Context Budget</span><i class="divider" aria-hidden="true"></i>JavaScript · MIT</div>
       <h2 class="question">Which evidence fits the request?</h2>
-      <p class="intro">Choose complete Markdown sections under a UTF-8 byte limit. Pin the evidence that matters, adjust priorities and inspect the exact text before exporting.</p>
+      <p class="intro">Choose complete Markdown sections under a UTF-8 byte limit. See how much extra space a missing section needs and what it would displace.</p>
       <a class="inline cta" href="https://gjmhandsome.github.io/context-budget/"><span>Open Context Budget</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
     <div class="stack">
-      <ol role="list" class="steps"><li><span class="num" aria-hidden="true">01</span><div><h3>Adjust</h3><p>Set the limit to 350 B. The policy disappears from the proposed review.</p></div></li><li><span class="num" aria-hidden="true">02</span><div><h3>Pin</h3><p>Pin Hold policy. Now the request, policy and test take 349 B, leaving the code out.</p></div></li><li><span class="num" aria-hidden="true">03</span><div><h3>Compare</h3><p>Raise the limit to 361 B. The request, policy and proposed check now fit together.</p></div></li></ol>
+      <ol role="list" class="steps"><li><span class="num" aria-hidden="true">01</span><div><h3>Adjust</h3><p>Set the limit to 350 B. The policy disappears from the proposed review.</p></div></li><li><span class="num" aria-hidden="true">02</span><div><h3>Compare</h3><p>Open “What would make a section fit?” below the Markdown. Pinning Hold policy at 350 B would drop the proposed code.</p></div></li><li><span class="num" aria-hidden="true">03</span><div><h3>Apply</h3><p>Choose Use 361 B. The rule and code fit together, and the existing test drops out.</p></div></li></ol>
       <p>The sample uses a fictional library policy. The tool counts Markdown bytes. A model tokenizer or JSON wrapper will measure a different quantity.</p>
-      <p>From the repository root with Node.js 22.14 or later, run <code>node cli.mjs docs/example.json --report</code>.</p>
+      <p>From the repository root with Node.js 22.14 or later, run <code>node cli.mjs docs/example.json --limit 350 --fit rule</code>.</p>
       <div class="links">
         <a class="inline" href="https://github.com/gjmhandsome/context-budget"><span>Source and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
@@ -180,7 +180,7 @@
   </article><article class="panel layout" id="rag-engineering">
     <div><div class="cap"><span>RAG Engineering System</span><i class="divider" aria-hidden="true"></i>TypeScript · MIT</div>
       <h2 class="question">Which manual answers the question?</h2>
-      <p class="intro">A version-aware search engine that shows the exact lines behind each answer. Two editions of a sample CLI manual disagree about the default export format.</p>
+      <p class="intro">Inspect which lines support an answer and which terms are missing. Two editions of a sample manual disagree about the default export format. You can also supply your own Markdown.</p>
       <a class="inline cta" href="https://github.com/gjmhandsome/rag-engineering"><span>View RAG Engineering System on GitHub</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -194,25 +194,29 @@
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/gjmhandsome/rag-engineering/blob/main/README.md"><span>Architecture and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="/writing/six-out-of-twelve/"><span>See the 12-question comparison</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
     </div>
   </article><article class="panel layout" id="ai-automation">
     <div><div class="cap"><span>AI Automation Toolkit</span><i class="divider" aria-hidden="true"></i>TypeScript · MIT</div>
-      <h2 class="question">What should run again after a failure?</h2>
-      <p class="intro">A scheduled workflow turns change records into a release draft. A reviewer can stop the workflow before a separate formatter runs.</p>
+      <h2 class="question">Did the worker save the draft before it stopped?</h2>
+      <p class="intro">A reviewer approves a set of changes. Interrupt a worker just before or after it commits the release draft, then inspect what a second worker sees.</p>
       <a class="inline cta" href="https://github.com/gjmhandsome/ai-automation"><span>View AI Automation Toolkit on GitHub</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
     <div class="stack">
-      <ol role="list" class="steps"><li><span class="num" aria-hidden="true">01</span><div><h3>Schedule</h3><p>Choose a due time for a batch of changes.</p></div></li><li><span class="num" aria-hidden="true">02</span><div><h3>Review</h3><p>Read the changes before approving the formatter.</p></div></li><li><span class="num" aria-hidden="true">03</span><div><h3>Recover</h3><p>Retry a failed step with the last successful output.</p></div></li></ol>
-      <p>Local checkpoints last only for the current process. Retrying a step cannot undo an external side effect. This example never publishes the draft.</p>
+      <ol role="list" class="steps"><li><span class="num" aria-hidden="true">01</span><div><h3>Retry a step</h3><p>In the in-memory demo, retry a failed formatter with the approved input.</p></div></li><li><span class="num" aria-hidden="true">02</span><div><h3>Restart</h3><p>In the SQLite experiment, stop the worker before commit. The approval survives. The draft is still missing.</p></div></li><li><span class="num" aria-hidden="true">03</span><div><h3>Check the result</h3><p>Stop after commit but before confirmation. On retry, the worker returns the same draft.</p></div></li></ol>
+      <p>The restart experiment stores one draft in a local SQLite database. The formatter may run more than once. The example never publishes the draft.</p>
       <p>From the repository root with Node.js 24.12 or later, run <code>node examples/demo.ts --review --retry</code>.</p>
       <div class="links">
         <a class="inline" href="https://github.com/gjmhandsome/ai-automation/blob/main/examples/demo.ts"><span>Demo source</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/gjmhandsome/ai-automation/blob/main/README.md"><span>Architecture and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/gjmhandsome/ai-automation/blob/main/docs/recovery.md"><span>Reproduce both interruptions</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
@@ -220,7 +224,7 @@
   </article><article class="panel layout" id="llm-evaluation">
     <div><div class="cap"><span>LLM Evaluation Toolkit</span><i class="divider" aria-hidden="true"></i>TypeScript · MIT</div>
       <h2 class="question">Can the score stay flat while a model gets worse?</h2>
-      <p class="intro">A case-by-case comparison of model outputs. Two teaching fixtures demonstrate how a newly correct answer can hide a regression on a different question.</p>
+      <p class="intro">Compare two sets of recorded outputs by case ID. In a retrieval experiment the score stayed at 6/12 while three questions improved and three regressed.</p>
       <a class="inline cta" href="https://github.com/gjmhandsome/llm-evaluation"><span>View LLM Evaluation Toolkit on GitHub</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -234,7 +238,9 @@
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/gjmhandsome/llm-evaluation/blob/main/README.md"><span>Architecture and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="/writing/six-out-of-twelve/"><span>See the 12-question comparison</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
     </div>
   </article>
