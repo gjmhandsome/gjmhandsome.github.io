@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8k4JszixZ8xsd3f5EeXzYNgIdtvUoD2rxS4f6ixRrg4='; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Projects — AI Engineer</title>
+  <meta name="description" content="Trace a CLI command with Repo Guide. Try the offline example, inspect the source and download tiny-cli with its tests.">
+  <link rel="canonical" href="https://gjmhandsome.github.io/projects/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects — AI Engineer">
+  <meta property="og:description" content="Trace a CLI command with Repo Guide. Try the offline example, inspect the source and download tiny-cli with its tests.">
+  <meta property="og:url" content="https://gjmhandsome.github.io/projects/">
+  <meta property="og:image" content="https://gjmhandsome.github.io/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Engineer with a blue ribbon connecting three points">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!document.querySelector('.site-header[data-ready]')) root.classList.remove('js');
+  });
+  try {
+    const saved = localStorage.getItem('portfolio-theme');
+    if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+  } catch {}
+})();</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+  <script type="module" src="/assets/demo/run.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Home">
+      <svg aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 34 32">
+        <path fill="currentColor" d="M3 26 14 6h5L8 26zM12 26 23 6h5L17 26zM21 26l7-12 3 5-4 7z"/>
+      </svg>
+    </a>
+    <nav class="site-nav" id="main-nav" aria-label="Main"><a href="/projects/" aria-current="page">Projects</a>
+<a href="/ai-engineering/">AI Engineering</a>
+<a href="/open-source/">Open Source</a>
+<a href="/writing/">Writing</a>
+<a href="/about/">About</a>
+<a href="/contact/">Contact</a></nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M21 13.15A9 9 0 0 1 10.85 3a9.15 9.15 0 1 0 10.15 10.15Z"/></svg>
+      <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+    </button>
+    <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
+      <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M3 8h18M3 16h18"/></svg>
+      <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M5 5l14 14M5 19 19 5"/></svg>
+    </button>
+  </div>
+</header>
+  <main class="wrap" id="main" tabindex="-1"><header class="lead">
+    <h1>Projects</h1>
+    <div class="links">
+      <a class="inline cta" href="#repo-guide"><span>Repo Guide</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="inline cta" href="#my-mini-vue"><span>my-mini-vue</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </header>
+  <article id="repo-guide">
+    <div class="panel layout">
+      <div>
+        <div class="cap"><span>Repo Guide</span><i class="divider" aria-hidden="true"></i>Offline prototype</div><h2 class="question">Where would I add a new CLI command?</h2><p class="intro">Follow an existing command before adding your own. This guide traces “greet” through a tiny command-line interface (CLI).</p>
+        <div class="links">
+          <a class="inline cta" href="#demo"><span>Try the demo</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a class="inline cta" href="#architecture"><span>View architecture</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="stack">
+        <ol role="list" class="folds">
+    <li><details open>
+      <summary><span class="num" aria-hidden="true">01</span><span class="row-title">Registration</span></summary>
+      <p>Start in the “run” function. The map connects the word “greet” to its handler. A second command needs its own entry here.</p>
+      <a class="inline" href="#source-cli"><span>cli.mjs · lines 3–8</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </details></li>
+<li><details>
+      <summary><span class="num" aria-hidden="true">02</span><span class="row-title">Implementation</span></summary>
+      <p>The handler trims whitespace from the name. An empty or missing name falls back to “World”.</p>
+      <a class="inline" href="#source-greet"><span>greet.mjs · lines 1–4</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </details></li>
+<li><details>
+      <summary><span class="num" aria-hidden="true">03</span><span class="row-title">Tests</span></summary>
+      <p>Compare the greetings with and without a name. Calling “run” in the test also checks that the command reaches the right handler.</p>
+      <a class="inline" href="#source-test"><span>greet.test.mjs · lines 5–8</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </details></li>
+  </ol>
+        <p><strong>tiny-cli v1</strong> · JavaScript modules · Node.js · Node test runner</p>
+        <p>This reading path is hand-written for one example. It uses no model and can’t inspect other repositories.</p>
+        
+      </div>
+    </div>
+    <section class="panel stack" id="architecture">
+    <h2>Command architecture</h2>
+    <figure class="diagram" aria-label="How a greeting travels through tiny-cli">
+      <ol class="flow" role="list">
+        <li><span class="num" aria-hidden="true">01</span><h3>Input</h3><p>In <code>greet Ada</code>, the first word is the command and the second is a name.</p></li>
+        <li><span class="num" aria-hidden="true">02</span><h3>Dispatch</h3><p><code>run</code> looks up <code>greet</code> and passes the name to its handler.</p></li>
+        <li><span class="num" aria-hidden="true">03</span><h3>Output</h3><p>The handler returns <code>Hello, Ada!</code> The test checks the exact text.</p></li>
+      </ol>
+    </figure>
+  </section>
+  <section class="panel stack" id="demo">
+    <h2>Try the greet command</h2>
+    <div class="playground">
+    <form id="try-greet" hidden>
+      <label for="person">Name</label>
+      <div class="command"><input id="person" name="name" type="text" maxlength="64" placeholder="World" value="Ada" autocomplete="off" spellcheck="false">
+        <button type="submit">Run greet</button></div>
+      <output id="result" for="person" aria-live="polite">Hello, Ada!</output>
+      <p>Clear the name and run it again to check the default. Everything runs in your browser.</p>
+    </form>
+    <p>To reproduce the example, unzip the sample and run <code>node cli.mjs greet Ada</code> in its folder with Node.js 24.12 or later. Run <code>node --test greet.test.mjs</code> to check the result.</p>
+    <a href="/tiny-cli-v1.zip" download>Download tiny-cli v1 (ZIP)</a>
+    <figure class="listing" id="source-cli" tabindex="-1">
+      <figcaption><strong>cli.mjs</strong> <span>Lines 3–8</span></figcaption>
+      <pre><code><span class="code-line"><span class="line-no" aria-hidden="true">1</span><span>import { greet } from './greet.mjs'</span></span><span class="code-line"><span class="line-no" aria-hidden="true">2</span><span></span></span><span class="code-line cited"><span class="line-no" aria-hidden="true">3</span><span>export function run(args) {</span></span><span class="code-line cited"><span class="line-no" aria-hidden="true">4</span><span>  const commands = new Map([['greet', greet]])</span></span><span class="code-line cited"><span class="line-no" aria-hidden="true">5</span><span>  const [command, name] = args</span></span><span class="code-line cited"><span class="line-no" aria-hidden="true">6</span><span>  const handler = commands.get(command)</span></span><span class="code-line cited"><span class="line-no" aria-hidden="true">7</span><span>  if (!handler) throw new Error('Expected the greet command')</span></span><span class="code-line cited"><span class="line-no" aria-hidden="true">8</span><span>  return handler(name)</span></span><span class="code-line"><span class="line-no" aria-hidden="true">9</span><span>}</span></span><span class="code-line"><span class="line-no" aria-hidden="true">10</span><span></span></span><span class="code-line"><span class="line-no" aria-hidden="true">11</span><span>if (import.meta.main) console.log(run(process.argv.slice(2)))</span></span></code></pre></figure><figure class="listing" id="source-greet" tabindex="-1">
+      <figcaption><strong>greet.mjs</strong> <span>Lines 1–4</span></figcaption>
+      <pre><code><span class="code-line cited"><span class="line-no" aria-hidden="true">1</span><span>export function greet(name) {</span></span><span class="code-line cited"><span class="line-no" aria-hidden="true">2</span><span>  const person = name?.trim() || 'World'</span></span><span class="code-line cited"><span class="line-no" aria-hidden="true">3</span><span>  return 'Hello, ' + person + '!'</span></span><span class="code-line cited"><span class="line-no" aria-hidden="true">4</span><span>}</span></span></code></pre></figure><figure class="listing" id="source-test" tabindex="-1">
+      <figcaption><strong>greet.test.mjs</strong> <span>Lines 5–8</span></figcaption>
+      <pre><code><span class="code-line"><span class="line-no" aria-hidden="true">1</span><span>import { test } from 'node:test'</span></span><span class="code-line"><span class="line-no" aria-hidden="true">2</span><span>import assert from 'node:assert/strict'</span></span><span class="code-line"><span class="line-no" aria-hidden="true">3</span><span>import { run } from './cli.mjs'</span></span><span class="code-line"><span class="line-no" aria-hidden="true">4</span><span></span></span><span class="code-line cited"><span class="line-no" aria-hidden="true">5</span><span>test('greets a named person or the world', () =&gt; {</span></span><span class="code-line cited"><span class="line-no" aria-hidden="true">6</span><span>  assert.equal(run(['greet', 'Ada']), 'Hello, Ada!')</span></span><span class="code-line cited"><span class="line-no" aria-hidden="true">7</span><span>  assert.equal(run(['greet']), 'Hello, World!')</span></span><span class="code-line cited"><span class="line-no" aria-hidden="true">8</span><span>})</span></span><span class="code-line"><span class="line-no" aria-hidden="true">9</span><span></span></span><span class="code-line"><span class="line-no" aria-hidden="true">10</span><span>test('handles spaces and rejects unknown commands', () =&gt; {</span></span><span class="code-line"><span class="line-no" aria-hidden="true">11</span><span>  assert.equal(run(['greet', '  ']), 'Hello, World!')</span></span><span class="code-line"><span class="line-no" aria-hidden="true">12</span><span>  assert.throws(() =&gt; run(['delete']), /Expected the greet command/)</span></span><span class="code-line"><span class="line-no" aria-hidden="true">13</span><span>})</span></span></code></pre></figure>
+  </div>
+    <div class="links">
+      <a class="inline" href="#repo-guide"><span>Back to the reading path</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="inline" href="/ai-engineering/#evaluation"><span>Read the evaluation plan</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </section>
+  </article>
+  <article class="panel layout" id="my-mini-vue">
+    <div>
+      <div class="cap"><span>my-mini-vue</span><i class="divider" aria-hidden="true"></i>TypeScript study</div>
+      <h2 class="question">When does a computed value change?</h2>
+    </div>
+    <div class="stack">
+      <p>Computing a value can be expensive. In this small reactivity system, a getter waits until someone reads the value, then saves the result for the next read.</p>
+      <p>Change a dependency and the saved result becomes stale. Follow the test and its implementation at the same GitHub revision.</p>
+      <a class="inline" href="/open-source/#my-mini-vue"><span>Trace the computed value</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </article></main>
+  <footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Build intelligent systems. Turn ideas into reality.</p>
+    <a href="#top">Back to top <svg class="icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+</body>
+</html>

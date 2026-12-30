@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8k4JszixZ8xsd3f5EeXzYNgIdtvUoD2rxS4f6ixRrg4='; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Writing — AI Engineer</title>
+  <meta name="description" content="Technical notes, project retrospectives and architecture decisions about code navigation and evidence in AI tools.">
+  <link rel="canonical" href="https://gjmhandsome.github.io/writing/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Writing — AI Engineer">
+  <meta property="og:description" content="Technical notes, project retrospectives and architecture decisions about code navigation and evidence in AI tools.">
+  <meta property="og:url" content="https://gjmhandsome.github.io/writing/">
+  <meta property="og:image" content="https://gjmhandsome.github.io/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Engineer with a blue ribbon connecting three points">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!document.querySelector('.site-header[data-ready]')) root.classList.remove('js');
+  });
+  try {
+    const saved = localStorage.getItem('portfolio-theme');
+    if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+  } catch {}
+})();</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+  
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Home">
+      <svg aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 34 32">
+        <path fill="currentColor" d="M3 26 14 6h5L8 26zM12 26 23 6h5L17 26zM21 26l7-12 3 5-4 7z"/>
+      </svg>
+    </a>
+    <nav class="site-nav" id="main-nav" aria-label="Main"><a href="/projects/">Projects</a>
+<a href="/ai-engineering/">AI Engineering</a>
+<a href="/open-source/">Open Source</a>
+<a href="/writing/" aria-current="page">Writing</a>
+<a href="/about/">About</a>
+<a href="/contact/">Contact</a></nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M21 13.15A9 9 0 0 1 10.85 3a9.15 9.15 0 1 0 10.15 10.15Z"/></svg>
+      <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+    </button>
+    <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
+      <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M3 8h18M3 16h18"/></svg>
+      <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M5 5l14 14M5 19 19 5"/></svg>
+    </button>
+  </div>
+</header>
+  <main class="wrap" id="main" tabindex="-1"><header class="lead"><h1>Writing</h1><p class="intro">Notes on the engineering decisions behind AI tools.</p></header><article class="panel" id="follow-a-command"><div class="narrow">
+      <div class="cap"><span>Technical note</span><i class="divider" aria-hidden="true"></i>30 Dec 2026</div>
+      <h2 id="follow-a-command-title">Where would I add a new CLI command?</h2>
+      <p class="intro">Read one command backwards, starting with the output you want to change.</p>
+      <details class="excerpt">
+        <summary aria-describedby="follow-a-command-title"><span class="show">Read article</span><span class="hide">Close article</span></summary>
+        <div class="prose">
+          <p>Imagine adding a farewell to a command-line interface (CLI) that already greets people. The new command takes a name and returns a short line of text. That makes the existing greeting a good model.</p>
+<p>I start by looking for the exact words a user sees. Searching for “Hello, Ada!” in tiny-cli leads to the test. It tells me which arguments reach the program. I can now search for greet and see how the command name connects to a function.</p>
+<p>Next I try the command without a name. The greeting still works. That raises a design question for the new command. Should an empty farewell use the same default, or should it ask for a name? I’d settle that in a test before writing the handler.</p>
+<p>The order I use to discover the code differs from the order I’d show a new contributor. Once I know the route, I can explain it from the command name through the handler to the test. Each step answers the question raised by the previous one.</p>
+          <a class="inline cta" href="/projects/#repo-guide"><span>Explore Repo Guide</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </details>
+    </div></article>
+<article class="panel" id="trace-before-agent"><div class="narrow">
+      <div class="cap"><span>Project retrospective</span><i class="divider" aria-hidden="true"></i>30 Dec 2026</div>
+      <h2 id="trace-before-agent-title">Why Repo Guide starts with one command</h2>
+      <p class="intro">A runnable example made it easier to spot what a citation can actually prove.</p>
+      <details class="excerpt">
+        <summary aria-describedby="trace-before-agent-title"><span class="show">Read article</span><span class="hide">Close article</span></summary>
+        <div class="prose">
+          <p>My first sketch of Repo Guide was a question and three headings. Registration, implementation and tests sounded like useful stops. They left the reader with a practical problem. What should I check when I get there?</p>
+<p>The tiny-cli example makes that question concrete. Take the greeting “Hello, Ada!” A reference to the handler explains the punctuation and the name. To show that the command actually reaches that handler, I also need the lookup that connects the two.</p>
+<p>I kept the example small enough to inspect all three files. You can change the name, compare the result with the test and look for the default in the handler. That gives another reader a way to challenge the explanation.</p>
+<p>The next case I’d add is a command whose handler has a different name. A search for the command word might find the registration and miss the implementation. That’s a useful place to test whether an agent can follow a reference.</p>
+          <a class="inline cta" href="/projects/#repo-guide"><span>Explore Repo Guide</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </details>
+    </div></article>
+<article class="panel" id="evidence-boundary"><div class="narrow">
+      <div class="cap"><span>Architecture analysis</span><i class="divider" aria-hidden="true"></i>30 Dec 2026</div>
+      <h2 id="evidence-boundary-title">What happens when a test is missing?</h2>
+      <p class="intro">A repository assistant needs to keep track of which files it was able to read.</p>
+      <details class="excerpt">
+        <summary aria-describedby="evidence-boundary-title"><span class="show">Read article</span><span class="hide">Close article</span></summary>
+        <div class="prose">
+          <p>Suppose an assistant finds a function and a command that calls it. It searches for the command name in two files, sees no test and answers, “There are no tests.” The search could have missed a test that calls the function directly.</p>
+<p>I’d split the work into retrieval and review. Retrieval records the revision, files inspected and line ranges returned. Review checks each proposed citation against that record. A citation outside the returned ranges goes back for another read.</p>
+<p>Even a valid range can support the wrong claim. A test for a greeting with a name says little about what happens when the name is missing. A reviewer still needs to compare the inputs and the assertion with the claim.</p>
+<p>If the search budget runs out, the answer can still be useful. “I found the registration and handler. I couldn’t find a test in the two files I checked.” A maintainer can now suggest an integration test directory or point out a different entry point.</p>
+          <a class="inline cta" href="/ai-engineering/#evaluation"><span>Read the evaluation plan</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </details>
+    </div></article></main>
+  <footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Build intelligent systems. Turn ideas into reality.</p>
+    <a href="#top">Back to top <svg class="icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+</body>
+</html>

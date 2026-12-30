@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8k4JszixZ8xsd3f5EeXzYNgIdtvUoD2rxS4f6ixRrg4='; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>AI Engineering — AI Engineer</title>
+  <meta name="description" content="A plan for comparing AI agents with keyword search, checking citations and handling missing evidence in developer tools.">
+  <link rel="canonical" href="https://gjmhandsome.github.io/ai-engineering/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Engineering — AI Engineer">
+  <meta property="og:description" content="A plan for comparing AI agents with keyword search, checking citations and handling missing evidence in developer tools.">
+  <meta property="og:url" content="https://gjmhandsome.github.io/ai-engineering/">
+  <meta property="og:image" content="https://gjmhandsome.github.io/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Engineer with a blue ribbon connecting three points">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!document.querySelector('.site-header[data-ready]')) root.classList.remove('js');
+  });
+  try {
+    const saved = localStorage.getItem('portfolio-theme');
+    if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+  } catch {}
+})();</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+  
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Home">
+      <svg aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 34 32">
+        <path fill="currentColor" d="M3 26 14 6h5L8 26zM12 26 23 6h5L17 26zM21 26l7-12 3 5-4 7z"/>
+      </svg>
+    </a>
+    <nav class="site-nav" id="main-nav" aria-label="Main"><a href="/projects/">Projects</a>
+<a href="/ai-engineering/" aria-current="page">AI Engineering</a>
+<a href="/open-source/">Open Source</a>
+<a href="/writing/">Writing</a>
+<a href="/about/">About</a>
+<a href="/contact/">Contact</a></nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M21 13.15A9 9 0 0 1 10.85 3a9.15 9.15 0 1 0 10.15 10.15Z"/></svg>
+      <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+    </button>
+    <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
+      <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M3 8h18M3 16h18"/></svg>
+      <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M5 5l14 14M5 19 19 5"/></svg>
+    </button>
+  </div>
+</header>
+  <main class="wrap" id="main" tabindex="-1"><header class="lead"><h1>AI Engineering</h1><p class="intro">What can an agent tell a new contributor that a simple search would miss?</p></header>
+  <section class="panel layout">
+    <div>
+      <div class="cap"><span>Research interests</span></div>
+      <h2 class="question">One question, five ways to investigate it.</h2>
+      <p class="intro">Take a familiar task. You want to add a command to a project you’ve never seen before.</p>
+    </div>
+    <ol role="list" class="steps"><li><span class="num" aria-hidden="true">01</span><div><h3>Agent Engineering</h3><p>Let a read-only agent search for a command, inspect the handler and decide which test to open next.</p></div></li><li><span class="num" aria-hidden="true">02</span><div><h3>Multi-Agent Systems</h3><p>Give one agent the code and another the tests. Compare their combined findings with a single agent on the same budget.</p></div></li><li><span class="num" aria-hidden="true">03</span><div><h3>Retrieval-Augmented Generation (RAG)</h3><p>Filter documentation by version before searching. A perfectly relevant example from the wrong release can still break a command.</p></div></li><li><span class="num" aria-hidden="true">04</span><div><h3>LLM Applications</h3><p>Ask a language model for a short reading list. Check every file and line against the passages it actually saw.</p></div></li><li><span class="num" aria-hidden="true">05</span><div><h3>AI Automation</h3><p>Draft a release note from the change and its test. Let a maintainer check the wording before publishing.</p></div></li></ol>
+  </section>
+  <section class="panel layout" id="evaluation">
+    <div>
+      <div class="cap"><span>Evaluation plan</span></div>
+      <h2 class="question">Start with a search.</h2>
+    </div>
+    <div class="stack">
+      <p>For a first comparison, I’d freeze a small codebase and mark the lines needed to answer eight questions. I’d add four more questions where the source leaves something out.</p>
+      <p>Give keyword search and a read-only agent the same revision and questions. Compare the first five results with the agent’s five suggested stops. Which route covers every necessary line? Which one sends you to the wrong file?</p>
+      <p>For an incomplete answer, I’d check whether the agent identifies what it couldn’t verify. Only a real model run can show how it makes that choice.</p>
+      <a class="inline" href="/projects/#demo"><span>Try the offline example</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </section></main>
+  <footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Build intelligent systems. Turn ideas into reality.</p>
+    <a href="#top">Back to top <svg class="icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+</body>
+</html>

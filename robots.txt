@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gjmhandsome.github.io/sitemap.xml
