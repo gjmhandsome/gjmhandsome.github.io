@@ -72,6 +72,8 @@
     <div class="links">
       <a class="inline cta" href="#agentlab"><span>AgentLab</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="inline cta" href="#spanfold"><span>Spanfold</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="inline cta" href="#rag-engineering"><span>RAG Engineering System</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="inline cta" href="#ai-automation"><span>AI Automation Toolkit</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
@@ -98,10 +100,29 @@
       <div class="links">
         <a class="inline" href="https://github.com/gjmhandsome/agentlab/blob/main/examples/demo.ts"><span>Demo source</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        <a class="inline" href="https://github.com/gjmhandsome/agentlab/blob/main/README.md"><span>Architecture and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/gjmhandsome/agentlab/blob/main/README.md"><span>Architecture and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+  </article><article class="panel layout" id="spanfold">
+    <div><div class="cap"><span>Spanfold</span><i class="divider" aria-hidden="true"></i>JavaScript · MIT</div>
+      <h2 class="question">How much work ran in parallel?</h2>
+      <p class="intro">Open an OpenTelemetry trace and see which steps overlapped. The sample follows a request through two searches, a failed model call and a fallback.</p>
+      <a class="inline cta" href="https://gjmhandsome.github.io/spanfold/"><span>Open Spanfold</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="stack">
+      <ol role="list" class="steps"><li><span class="num" aria-hidden="true">01</span><div><h3>Inspect</h3><p>Select Find passages to see the shorter search running inside the longer one.</p></div></li><li><span class="num" aria-hidden="true">02</span><div><h3>Measure</h3><p>Count each interval once to get 352 ms of child coverage and 64 ms of self time.</p></div></li><li><span class="num" aria-hidden="true">03</span><div><h3>Investigate</h3><p>Use Errors only to find the failed span. Clear the filter to see the fallback.</p></div></li></ol>
+      <p>The viewer reads OTLP JSON in this tab, up to 5 MiB and 5,000 spans. The sample is synthetic. Gaps can include waiting or missing instrumentation.</p>
+      <p>From the repository root with Node.js 22.14 or later, run <code>node cli.mjs docs/sample.json</code>.</p>
+      <div class="links">
+        <a class="inline" href="https://github.com/gjmhandsome/spanfold"><span>Source and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="/writing/#overlapping-spans"><span>Design note</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
     </div>
   </article><article class="panel layout" id="rag-engineering">
@@ -119,8 +140,7 @@
       <div class="links">
         <a class="inline" href="https://github.com/gjmhandsome/rag-engineering/blob/main/examples/demo.ts"><span>Demo source</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        <a class="inline" href="https://github.com/gjmhandsome/rag-engineering/blob/main/README.md"><span>Architecture and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/gjmhandsome/rag-engineering/blob/main/README.md"><span>Architecture and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
@@ -140,8 +160,7 @@
       <div class="links">
         <a class="inline" href="https://github.com/gjmhandsome/ai-automation/blob/main/examples/demo.ts"><span>Demo source</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        <a class="inline" href="https://github.com/gjmhandsome/ai-automation/blob/main/README.md"><span>Architecture and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/gjmhandsome/ai-automation/blob/main/README.md"><span>Architecture and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
@@ -161,8 +180,7 @@
       <div class="links">
         <a class="inline" href="https://github.com/gjmhandsome/llm-evaluation/blob/main/examples/demo.ts"><span>Demo source</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        <a class="inline" href="https://github.com/gjmhandsome/llm-evaluation/blob/main/README.md"><span>Architecture and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/gjmhandsome/llm-evaluation/blob/main/README.md"><span>Architecture and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
