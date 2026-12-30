@@ -474,6 +474,40 @@ html:not(.js) :is(.theme-toggle, .menu-toggle) { display: none; }
 }
 
 .playground { min-width:0; }
+.replay { margin-block-start:24px; padding:var(--space); background:var(--surface); border-radius:16px; container:replay / inline-size; }
+.replay p { font-size:.9375rem; margin-block-start:12px; }
+.replay fieldset { display:none; min-inline-size:0; border:0; margin:16px 0 0; padding:0; }
+.replay legend { font: .875rem/1.5 var(--mono); color:var(--muted); padding:0; }
+.replay-choices { display:flex; flex-wrap:wrap; column-gap:24px; }
+.replay label { display:flex; align-items:center; min-height:44px; gap:8px; cursor:pointer; font-weight:500; }
+.replay input { width:1.125rem; height:1.125rem; margin:0; accent-color:var(--accent); cursor:pointer; }
+.replay-strip { display:grid; grid-template-columns:repeat(18,minmax(0,1fr)); gap:3px; margin-block-start:12px; }
+.replay-strip i { height:12px; border-radius:2px; background:var(--control); }
+.replay-strip .checkpoint { background:none; border:2px solid var(--accent); }
+.replay-strip .checkpoint ~ i { background:var(--accent); }
+.replay-strip + p { min-height:3.2em; }
+@media (forced-colors:active) {
+  .replay-strip { display:none; }
+}
+.replay .excerpt { margin-block-start:16px; }
+.replay summary { min-height:48px; font-size:.9375rem; }
+.replay ol { padding:0; list-style:none; font: .875rem/1.5 var(--mono); }
+.replay li { display:grid; grid-template-columns:2ch minmax(0,6ch) minmax(0,1fr); gap:12px; padding:6px 0; }
+.replay li span { color:var(--muted); }
+.replay li.decision { color:var(--accent); font-weight:600; border-block:1px solid var(--rule); }
+@supports selector(:has(*)) {
+  .replay fieldset { display:block; }
+  .replay:has([value=approved]:checked) .rejected,
+  .replay:has([value=rejected]:checked) .approved { display:none; }
+}
+@container page (max-width:24rem) {
+  .replay { padding:16px; }
+}
+@container replay (max-width:15.5rem) {
+  .replay li { grid-template-columns:2ch minmax(0,1fr); row-gap:0; }
+  .replay li code { grid-column:2; }
+  .replay-strip { gap:1px; }
+}
 .playground form { margin-bottom:24px;background:var(--surface);padding:var(--space);border-radius:16px; }
 .playground label { display:block;font-weight:600; }
 .command { display:flex;flex-wrap:wrap;gap:.75rem;margin:.5rem 0 1rem; }

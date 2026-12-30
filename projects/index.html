@@ -91,7 +91,32 @@
       <p class="intro">A multi-agent playground for following a task from the first tool call to a human decision. The demo traces two classes in its own TypeScript source.</p>
       <a class="inline cta" href="https://github.com/gjmhandsome/agentlab"><span>View AgentLab on GitHub</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><section class="replay" aria-labelledby="replay-title" id="handoff">
+    <h3 id="replay-title">Replay the handoff</h3>
+    <p>Both recorded runs reach the approval request at event 13. What happens next?</p>
+    <fieldset>
+      <legend>Recorded decision</legend>
+      <div class="replay-choices">
+        <label><input type="radio" name="decision" value="approved" checked>Approved</label>
+        <label><input type="radio" name="decision" value="rejected">Rejected</label>
+      </div>
+    </fieldset>
+    <div role="status" aria-atomic="true">
+      <div class="approved">
+    <div class="replay-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="checkpoint"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p><strong>18 events</strong> · Five more events. The editor combines both references into a guide.</p>
+  </div>
+      <div class="rejected">
+    <div class="replay-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="checkpoint"></i><i></i></div>
+    <p><strong>14 events</strong> · One more event. The run stops before the editor starts.</p>
+  </div>
+    </div>
+    <details class="excerpt">
+      <summary><span class="show">View event log</span><span class="hide">Hide event log</span></summary>
+      <ol role="list" class="approved" aria-label="Approved events"><li><span class="num" aria-hidden="true">01</span><span>engine</span><code>task.started</code></li><li><span class="num" aria-hidden="true">02</span><span>engine</span><code>agent.started</code></li><li><span class="num" aria-hidden="true">03</span><span>engine</span><code>tool.started</code></li><li><span class="num" aria-hidden="true">04</span><span>tools</span><code>task.started</code></li><li><span class="num" aria-hidden="true">05</span><span>tools</span><code>agent.started</code></li><li><span class="num" aria-hidden="true">06</span><span>tools</span><code>tool.started</code></li><li><span class="num" aria-hidden="true">07</span><span>engine</span><code>tool.completed</code></li><li><span class="num" aria-hidden="true">08</span><span>engine</span><code>agent.completed</code></li><li><span class="num" aria-hidden="true">09</span><span>engine</span><code>task.completed</code></li><li><span class="num" aria-hidden="true">10</span><span>tools</span><code>tool.completed</code></li><li><span class="num" aria-hidden="true">11</span><span>tools</span><code>agent.completed</code></li><li><span class="num" aria-hidden="true">12</span><span>tools</span><code>task.completed</code></li><li><span class="num" aria-hidden="true">13</span><span>guide</span><code>approval.requested</code></li><li class="decision"><span class="num" aria-hidden="true">14</span><span>guide</span><code>approval.granted</code></li><li><span class="num" aria-hidden="true">15</span><span>guide</span><code>task.started</code></li><li><span class="num" aria-hidden="true">16</span><span>guide</span><code>agent.started</code></li><li><span class="num" aria-hidden="true">17</span><span>guide</span><code>agent.completed</code></li><li><span class="num" aria-hidden="true">18</span><span>guide</span><code>task.completed</code></li></ol>
+      <ol role="list" class="rejected" aria-label="Rejected events"><li><span class="num" aria-hidden="true">01</span><span>engine</span><code>task.started</code></li><li><span class="num" aria-hidden="true">02</span><span>engine</span><code>agent.started</code></li><li><span class="num" aria-hidden="true">03</span><span>engine</span><code>tool.started</code></li><li><span class="num" aria-hidden="true">04</span><span>tools</span><code>task.started</code></li><li><span class="num" aria-hidden="true">05</span><span>tools</span><code>agent.started</code></li><li><span class="num" aria-hidden="true">06</span><span>tools</span><code>tool.started</code></li><li><span class="num" aria-hidden="true">07</span><span>engine</span><code>tool.completed</code></li><li><span class="num" aria-hidden="true">08</span><span>engine</span><code>agent.completed</code></li><li><span class="num" aria-hidden="true">09</span><span>engine</span><code>task.completed</code></li><li><span class="num" aria-hidden="true">10</span><span>tools</span><code>tool.completed</code></li><li><span class="num" aria-hidden="true">11</span><span>tools</span><code>agent.completed</code></li><li><span class="num" aria-hidden="true">12</span><span>tools</span><code>task.completed</code></li><li><span class="num" aria-hidden="true">13</span><span>guide</span><code>approval.requested</code></li><li class="decision"><span class="num" aria-hidden="true">14</span><span>guide</span><code>approval.rejected</code></li></ol>
+    </details>
+  </section>
     </div>
     <div class="stack">
       <ol role="list" class="steps"><li><span class="num" aria-hidden="true">01</span><div><h3>Locate</h3><p>Find where an agent receives its tools.</p></div></li><li><span class="num" aria-hidden="true">02</span><div><h3>Review</h3><p>Trace the check that runs before a tool is called.</p></div></li><li><span class="num" aria-hidden="true">03</span><div><h3>Approve</h3><p>Inspect both references before the editor combines them.</p></div></li></ol>
@@ -102,7 +127,9 @@
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/gjmhandsome/agentlab/blob/main/README.md"><span>Architecture and setup</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="/writing/#tool-call-checks"><span>Read the trace analysis</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
     </div>
   </article><article class="panel layout" id="spanfold">

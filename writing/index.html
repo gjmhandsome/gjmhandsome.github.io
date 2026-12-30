@@ -65,7 +65,30 @@
     </button>
   </div>
 </header>
-  <main class="wrap" id="main" tabindex="-1"><header class="lead"><h1>Writing</h1><p class="intro">Notes on the engineering decisions behind AI tools.</p></header><article class="panel" id="eleven-more-bytes"><div class="narrow">
+  <main class="wrap" id="main" tabindex="-1"><header class="lead"><h1>Writing</h1><p class="intro">Notes on the engineering decisions behind AI tools.</p></header><article class="panel" id="tool-call-checks"><div class="narrow">
+      <div class="cap"><span>Project retrospective</span><i class="divider" aria-hidden="true"></i>30 Dec 2026</div>
+      <h2 id="tool-call-checks-title">Where is a tool call checked?</h2>
+      <p class="intro">I rejected an AgentLab run and still saw two completed tool calls. The order of the events explains why.</p>
+      <details class="excerpt">
+        <summary aria-describedby="tool-call-checks-title"><span class="show">Read article</span><span class="hide">Close article</span></summary>
+        <div class="prose">
+          <p>The first time I compared the two traces, I counted 17 events on approval and 13 on rejection. Both were short by one. Piping an answer into the CLI had put the prompt and the first event on the same line. My filter only kept lines that began with a brace.</p>
+<p>I moved the prompt to standard error and ran both cases again. Now the first 13 events accounted for two source lookups and a request for approval. Rejecting the request ended the run at event 14. Approval let the editor assemble a guide, bringing the total to 18.</p>
+<p>The decision controls the editor. Each earlier lookup has its own checks. AgentEngine checks whether the agent may call the tool. ToolRegistry records tool.started and then checks the input. That order makes a difference when you read a failure.</p>
+<p>To see it, I counted calls inside a validator and its handler. Denying permission kept both counts at zero. Passing an unknown symbol called the validator once and the handler zero times, even though the trace included tool.started. A valid symbol reached both.</p>
+<p>I also check the final task event before trusting an output. A synchronous callback can block the timer and return after its deadline. The scheduler checks the clock again before publishing the result. It can discard a late answer. It cannot undo a change the callback already made.</p>
+          <div class="links">
+                <a class="inline cta" href="/projects/#handoff"><span>Replay both runs</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                <a class="inline cta" href="https://github.com/gjmhandsome/agentlab/blob/8c405b63bd3f47205559cfeaeb9eb3bd36c6a1a1/tests/workflow.test.mjs#L193-L216"><span>See the counter test</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              </div>
+        </div>
+      </details>
+    </div></article>
+<article class="panel" id="eleven-more-bytes"><div class="narrow">
       <div class="cap"><span>Technical note</span><i class="divider" aria-hidden="true"></i>30 Dec 2026</div>
       <h2 id="eleven-more-bytes-title">What eleven more bytes buy a code reviewer</h2>
       <p class="intro">A small change in the budget puts the policy and its implementation back in the same request.</p>
