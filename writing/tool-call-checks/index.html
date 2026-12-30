@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8k4JszixZ8xsd3f5EeXzYNgIdtvUoD2rxS4f6ixRrg4='; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Where is a tool call checked? · Galen</title>
+  <meta name="author" content="Galen">
+  <meta name="description" content="I rejected an AgentLab run and still saw two completed tool calls. The order of the events explains why.">
+  <link rel="canonical" href="https://gjmhandsome.github.io/writing/tool-call-checks/">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-30T15:14:19+08:00">
+  <meta property="og:title" content="Where is a tool call checked? · Galen">
+  <meta property="og:description" content="I rejected an AgentLab run and still saw two completed tool calls. The order of the events explains why.">
+  <meta property="og:url" content="https://gjmhandsome.github.io/writing/tool-call-checks/">
+  <meta property="og:image" content="https://gjmhandsome.github.io/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Engineer with a blue ribbon connecting three points">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!document.querySelector('.site-header[data-ready]')) root.classList.remove('js');
+  });
+  try {
+    const saved = localStorage.getItem('portfolio-theme');
+    if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+  } catch {}
+})();</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Galen, home">
+      <svg aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 64 64"><path fill="currentColor" d="M18 4H45L35 17H24L16 25V42L22 48H43V34L57 27V51L48 60H16L2 46V21ZM47.5 4H51L41 17H37.5ZM53.5 4H57L47 17H43.5ZM59.5 4H63L53 17H49.5Z"/><path fill="var(--accent)" d="M28 27H57L49.5 37H20.5Z"/></svg><span>Galen</span>
+    </a>
+    <nav class="site-nav" id="main-nav" aria-label="Main"><a href="/projects/">Projects</a>
+<a href="/ai-engineering/">AI Engineering</a>
+<a href="/open-source/">Open Source</a>
+<a href="/writing/" aria-current="location">Writing</a>
+<a href="/about/">About</a>
+<a href="/contact/">Contact</a></nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M21 13.15A9 9 0 0 1 10.85 3a9.15 9.15 0 1 0 10.15 10.15Z"/></svg>
+      <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+    </button>
+    <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
+      <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M3 8h18M3 16h18"/></svg>
+      <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M5 5l14 14M5 19 19 5"/></svg>
+    </button>
+  </div>
+</header>
+  <main class="wrap" id="main" tabindex="-1"><article class="story narrow">
+    <header class="lead">
+      <div class="cap"><span>Project retrospective</span><i class="divider" aria-hidden="true"></i>Galen · 30 Dec 2026</div>
+      <h1>Where is a tool call checked?</h1>
+      <p class="intro">I rejected an AgentLab run and still saw two completed tool calls. The order of the events explains why.</p>
+    </header>
+    <div class="prose"><p>The first time I compared the two traces, I counted 17 events on approval and 13 on rejection. Both were short by one. Piping an answer into the CLI had put the prompt and the first event on the same line. My filter only kept lines that began with a brace.</p>
+<p>I moved the prompt to standard error and ran both cases again. Now the first 13 events accounted for two source lookups and a request for approval. Rejecting the request ended the run at event 14. Approval let the editor assemble a guide, bringing the total to 18.</p>
+<p>The decision controls the editor. Each earlier lookup has its own checks. AgentEngine checks whether the agent may call the tool. ToolRegistry records tool.started and then checks the input. That order makes a difference when you read a failure.</p>
+<p>To see it, I counted calls inside a validator and its handler. Denying permission kept both counts at zero. Passing an unknown symbol called the validator once and the handler zero times, even though the trace included tool.started. A valid symbol reached both.</p>
+<p>I also check the final task event before trusting an output. A synchronous callback can block the timer and return after its deadline. The scheduler checks the clock again before publishing the result. It can discard a late answer. It cannot undo a change the callback already made.</p><div class="links">
+      <a class="inline cta" href="/projects/#handoff"><span>Replay both runs</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="inline cta" href="https://github.com/gjmhandsome/agentlab/blob/8c405b63bd3f47205559cfeaeb9eb3bd36c6a1a1/tests/workflow.test.mjs#L193-L216"><span>See the counter test</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div></div>
+    <div class="panel"><a class="inline" href="/writing/"><span>All engineering notes</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </article></main>
+  <footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Build intelligent systems. Turn ideas into reality.</p>
+    <a href="#top">Back to top <svg class="icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true" focusable="false"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+</body>
+</html>

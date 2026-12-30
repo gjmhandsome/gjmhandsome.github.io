@@ -1,4 +1,12 @@
 (() => {
+    const showLinkedNote = () => {
+        const target = document.getElementById(location.hash.slice(1));
+        const excerpt = target?.matches('article[data-note]') && target.querySelector('details');
+        if (excerpt)
+            excerpt.open = true;
+    };
+    showLinkedNote();
+    window.addEventListener('hashchange', showLinkedNote);
     const root = document.documentElement;
     const header = document.querySelector('.site-header');
     const bar = document.querySelector('.header-inner');

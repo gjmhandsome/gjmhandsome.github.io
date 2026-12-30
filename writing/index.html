@@ -6,11 +6,12 @@
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8k4JszixZ8xsd3f5EeXzYNgIdtvUoD2rxS4f6ixRrg4='; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Writing — AI Engineer</title>
+  <title>Writing · Galen</title>
+  <meta name="author" content="Galen">
   <meta name="description" content="Technical notes, project retrospectives and architecture decisions about code navigation and evidence in AI tools.">
   <link rel="canonical" href="https://gjmhandsome.github.io/writing/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Writing — AI Engineer">
+  <meta property="og:title" content="Writing · Galen">
   <meta property="og:description" content="Technical notes, project retrospectives and architecture decisions about code navigation and evidence in AI tools.">
   <meta property="og:url" content="https://gjmhandsome.github.io/writing/">
   <meta property="og:image" content="https://gjmhandsome.github.io/share.png">
@@ -32,14 +33,13 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/site.css">
   <script src="/site.js" defer></script>
-  
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <header class="site-header" id="top">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Home">
-      <svg aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 64 64"><path fill="currentColor" d="M18 4H45L35 17H24L16 25V42L22 48H43V34L57 27V51L48 60H16L2 46V21ZM47.5 4H51L41 17H37.5ZM53.5 4H57L47 17H43.5ZM59.5 4H63L53 17H49.5Z"/><path fill="var(--accent)" d="M28 27H57L49.5 37H20.5Z"/></svg>
+    <a class="brand" href="/" aria-label="Galen, home">
+      <svg aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 64 64"><path fill="currentColor" d="M18 4H45L35 17H24L16 25V42L22 48H43V34L57 27V51L48 60H16L2 46V21ZM47.5 4H51L41 17H37.5ZM53.5 4H57L47 17H43.5ZM59.5 4H63L53 17H49.5Z"/><path fill="var(--accent)" d="M28 27H57L49.5 37H20.5Z"/></svg><span>Galen</span>
     </a>
     <nav class="site-nav" id="main-nav" aria-label="Main"><a href="/projects/">Projects</a>
 <a href="/ai-engineering/">AI Engineering</a>
@@ -65,112 +65,130 @@
     </button>
   </div>
 </header>
-  <main class="wrap" id="main" tabindex="-1"><header class="lead"><h1>Writing</h1><p class="intro">Notes on the engineering decisions behind AI tools.</p></header><article class="panel" id="tool-call-checks"><div class="narrow">
-      <div class="cap"><span>Project retrospective</span><i class="divider" aria-hidden="true"></i>30 Dec 2026</div>
-      <h2 id="tool-call-checks-title">Where is a tool call checked?</h2>
+  <main class="wrap" id="main" tabindex="-1"><header class="lead"><h1>Writing</h1><p class="intro">Notes on the engineering decisions behind AI tools.</p></header><article class="panel" id="two-valid-traces" data-note><div class="narrow">
+      <div class="cap"><span>Experiment</span><i class="divider" aria-hidden="true"></i>Galen · 30 Dec 2026</div>
+      <h2 id="two-valid-traces-title"><a class="story-title" href="/writing/two-valid-traces/">Two valid traces can disagree on line seven</a></h2>
+      <p class="intro">Eight of 100 AgentLab traces differed from their reference. All 100 followed the approval rules.</p>
+      <details class="excerpt">
+        <summary aria-describedby="two-valid-traces-title"><span class="show">Read here</span><span class="hide">Close article</span></summary>
+        <div class="prose"><p>Two agents look up different source files in parallel. An editor needs both results and a human decision before it can write a guide. I wanted to know which differences between runs should fail a test.</p>
+<p>I ran the offline example 50 times with approval and 50 times with rejection. For each decision, I used the first run as a reference. I compared the task ID and event name on each line, leaving out timestamps and run IDs.</p>
+<p>In both reference runs, the engine lookup finished first. The registry lookup finished first in five approved runs and three rejected runs. An exact comparison would have flagged all eight. The first difference was on line seven.</p>
+<table class="trace-sample">
+    <caption>Which lookup finished first?</caption>
+    <thead><tr><th scope="col">Decision</th><th scope="col">Engine</th><th scope="col">Registry</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Approve</th><td>45</td><td>5</td></tr>
+      <tr><th scope="row">Reject</th><td>47</td><td>3</td></tr>
+    </tbody>
+  </table>
+<p>Neither lookup needs the other’s result. The important constraint crosses task boundaries. Both tasks must finish before the guide requests approval. If I reject the handoff, the trace must end there. If I approve it, the editor must start and finish.</p>
+<p>To test that rule, I copied one log for each decision and moved the approval request one event earlier. Each task still had the right events in the right order when viewed alone. The dependency check caught both altered copies. I counted those two controls separately from the 100 runs.</p>
+<p>The regression test now lets each lookup finish first in turn. It exercises both cases even on a machine where the file reads always finish in the same order.</p>
+<p>I used AgentLab revision 2d6ab23 on macOS with Apple silicon and Node.js 26.15.1. Each run used a fresh orchestrator in one process, local files and a scripted decision. The split can change on every run. This sample measures event order only. It says nothing about model quality or failure rates in production.</p><div class="links">
+      <a class="inline" href="https://github.com/gjmhandsome/agentlab/blob/0957d6e5805a81cd332511701453e1c35d38ed2a/experiments/trace-order/README.md"><span>Reproduce the experiment</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="inline" href="https://github.com/gjmhandsome/agentlab/blob/0957d6e5805a81cd332511701453e1c35d38ed2a/experiments/trace-order/results.json"><span>Recorded traces</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="inline" href="https://github.com/gjmhandsome/agentlab/blob/0957d6e5805a81cd332511701453e1c35d38ed2a/tests/trace-order.test.mjs"><span>Regression test</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="inline" href="/projects/#handoff"><span>Replay both decisions</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div></div>
+      </details>
+    </div></article>
+<article class="panel" id="tool-call-checks" data-note><div class="narrow">
+      <div class="cap"><span>Project retrospective</span><i class="divider" aria-hidden="true"></i>Galen · 30 Dec 2026</div>
+      <h2 id="tool-call-checks-title"><a class="story-title" href="/writing/tool-call-checks/">Where is a tool call checked?</a></h2>
       <p class="intro">I rejected an AgentLab run and still saw two completed tool calls. The order of the events explains why.</p>
       <details class="excerpt">
-        <summary aria-describedby="tool-call-checks-title"><span class="show">Read article</span><span class="hide">Close article</span></summary>
-        <div class="prose">
-          <p>The first time I compared the two traces, I counted 17 events on approval and 13 on rejection. Both were short by one. Piping an answer into the CLI had put the prompt and the first event on the same line. My filter only kept lines that began with a brace.</p>
+        <summary aria-describedby="tool-call-checks-title"><span class="show">Read here</span><span class="hide">Close article</span></summary>
+        <div class="prose"><p>The first time I compared the two traces, I counted 17 events on approval and 13 on rejection. Both were short by one. Piping an answer into the CLI had put the prompt and the first event on the same line. My filter only kept lines that began with a brace.</p>
 <p>I moved the prompt to standard error and ran both cases again. Now the first 13 events accounted for two source lookups and a request for approval. Rejecting the request ended the run at event 14. Approval let the editor assemble a guide, bringing the total to 18.</p>
 <p>The decision controls the editor. Each earlier lookup has its own checks. AgentEngine checks whether the agent may call the tool. ToolRegistry records tool.started and then checks the input. That order makes a difference when you read a failure.</p>
 <p>To see it, I counted calls inside a validator and its handler. Denying permission kept both counts at zero. Passing an unknown symbol called the validator once and the handler zero times, even though the trace included tool.started. A valid symbol reached both.</p>
-<p>I also check the final task event before trusting an output. A synchronous callback can block the timer and return after its deadline. The scheduler checks the clock again before publishing the result. It can discard a late answer. It cannot undo a change the callback already made.</p>
-          <div class="links">
-                <a class="inline cta" href="/projects/#handoff"><span>Replay both runs</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+<p>I also check the final task event before trusting an output. A synchronous callback can block the timer and return after its deadline. The scheduler checks the clock again before publishing the result. It can discard a late answer. It cannot undo a change the callback already made.</p><div class="links">
+      <a class="inline cta" href="/projects/#handoff"><span>Replay both runs</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-                <a class="inline cta" href="https://github.com/gjmhandsome/agentlab/blob/8c405b63bd3f47205559cfeaeb9eb3bd36c6a1a1/tests/workflow.test.mjs#L193-L216"><span>See the counter test</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+      <a class="inline cta" href="https://github.com/gjmhandsome/agentlab/blob/8c405b63bd3f47205559cfeaeb9eb3bd36c6a1a1/tests/workflow.test.mjs#L193-L216"><span>See the counter test</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-              </div>
-        </div>
+    </div></div>
       </details>
     </div></article>
-<article class="panel" id="eleven-more-bytes"><div class="narrow">
-      <div class="cap"><span>Technical note</span><i class="divider" aria-hidden="true"></i>30 Dec 2026</div>
-      <h2 id="eleven-more-bytes-title">What eleven more bytes buy a code reviewer</h2>
+<article class="panel" id="eleven-more-bytes" data-note><div class="narrow">
+      <div class="cap"><span>Technical note</span><i class="divider" aria-hidden="true"></i>Galen · 30 Dec 2026</div>
+      <h2 id="eleven-more-bytes-title"><a class="story-title" href="/writing/eleven-more-bytes/">What eleven more bytes buy a code reviewer</a></h2>
       <p class="intro">A small change in the budget puts the policy and its implementation back in the same request.</p>
       <details class="excerpt">
-        <summary aria-describedby="eleven-more-bytes-title"><span class="show">Read article</span><span class="hide">Close article</span></summary>
-        <div class="prose">
-          <p>A library gives a reader 48 hours to collect a book. The proposed check allows collection at exactly 48 hours. To review that boundary, I want the policy and the code side by side. A passing test at 47 hours and 59 minutes settles very little.</p>
+        <summary aria-describedby="eleven-more-bytes-title"><span class="show">Read here</span><span class="hide">Close article</span></summary>
+        <div class="prose"><p>A library gives a reader 48 hours to collect a book. The proposed check allows collection at exactly 48 hours. To review that boundary, I want the policy and the code side by side. A passing test at 47 hours and 59 minutes settles very little.</p>
 <p>At 350 bytes, the request, code and test score 13. Swap the code for the policy and the score stays at 13. Context Budget breaks the tie by choosing the smaller set. The first combination takes 320 bytes and the second takes 349. The policy drops out.</p>
 <p>Pinning the policy changes the choice. The request needs 108 bytes and the policy needs 141. That leaves 101, enough for the 100-byte test. The proposed check needs 112. Eleven more bytes would let me review the code against the rule.</p>
-<p>At 361 bytes the three pieces fit exactly. I count the UTF-8 bytes of each complete Markdown section, including its heading and final blank line. For a model context window I would use the model’s tokenizer on the final request. The principle carries over. Mark the evidence a decision requires before ranking the rest.</p>
-          <a class="inline cta" href="/projects/#context-budget"><span>Explore Context Budget</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+<p>At 361 bytes the three pieces fit exactly. I count the UTF-8 bytes of each complete Markdown section, including its heading and final blank line. For a model context window I would use the model’s tokenizer on the final request. The principle carries over. Mark the evidence a decision requires before ranking the rest.</p><a class="inline cta" href="/projects/#context-budget"><span>Explore Context Budget</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-        </div>
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
       </details>
     </div></article>
-<article class="panel" id="overlapping-spans"><div class="narrow">
-      <div class="cap"><span>Architecture analysis</span><i class="divider" aria-hidden="true"></i>30 Dec 2026</div>
-      <h2 id="overlapping-spans-title">When 477 ms of work fits inside 416 ms</h2>
+<article class="panel" id="overlapping-spans" data-note><div class="narrow">
+      <div class="cap"><span>Architecture analysis</span><i class="divider" aria-hidden="true"></i>Galen · 30 Dec 2026</div>
+      <h2 id="overlapping-spans-title"><a class="story-title" href="/writing/overlapping-spans/">When 477 ms of work fits inside 416 ms</a></h2>
       <p class="intro">Two searches in the Spanfold sample explain why adding up elapsed times can mislead you.</p>
       <details class="excerpt">
-        <summary aria-describedby="overlapping-spans-title"><span class="show">Read article</span><span class="hide">Close article</span></summary>
-        <div class="prose">
-          <p>In the sample trace, the retrieval step takes 416 ms. Its four child spans last 63, 201, 125 and 88 ms. Add them up and you get 477 ms. Subtracting them from the parent would leave a puzzling negative number.</p>
+        <summary aria-describedby="overlapping-spans-title"><span class="show">Read here</span><span class="hide">Close article</span></summary>
+        <div class="prose"><p>In the sample trace, the retrieval step takes 416 ms. Its four child spans last 63, 201, 125 and 88 ms. Add them up and you get 477 ms. Subtracting them from the parent would leave a puzzling negative number.</p>
 <p>The vector search starts 178 ms into the request. The keyword search starts at 183 ms and finishes at 308 ms, well before the vector search finishes at 379 ms. Those 125 ms appear in both spans.</p>
 <p>To measure coverage I put all start and end times in order. Between two adjacent times, at least one active child means the interval is covered. Two or more mean the interval also contains parallel work. Either way, I count its duration only once toward coverage.</p>
-<p>That leaves 352 ms of covered wall time and 64 ms of self time. I would look for a missing span or a wait before trying to optimize the retrieval code. The trace tells me where to ask the next question.</p>
-          <a class="inline cta" href="/projects/#spanfold"><span>Explore Spanfold</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+<p>That leaves 352 ms of covered wall time and 64 ms of self time. I would look for a missing span or a wait before trying to optimize the retrieval code. The trace tells me where to ask the next question.</p><a class="inline cta" href="/projects/#spanfold"><span>Explore Spanfold</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-        </div>
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
       </details>
     </div></article>
-<article class="panel" id="follow-a-command"><div class="narrow">
-      <div class="cap"><span>Technical note</span><i class="divider" aria-hidden="true"></i>30 Dec 2026</div>
-      <h2 id="follow-a-command-title">Where would I add a new CLI command?</h2>
+<article class="panel" id="follow-a-command" data-note><div class="narrow">
+      <div class="cap"><span>Technical note</span><i class="divider" aria-hidden="true"></i>Galen · 30 Dec 2026</div>
+      <h2 id="follow-a-command-title"><a class="story-title" href="/writing/follow-a-command/">Where would I add a new CLI command?</a></h2>
       <p class="intro">Read one command backwards, starting with the output you want to change.</p>
       <details class="excerpt">
-        <summary aria-describedby="follow-a-command-title"><span class="show">Read article</span><span class="hide">Close article</span></summary>
-        <div class="prose">
-          <p>Imagine adding a farewell to a command-line interface (CLI) that already greets people. The new command takes a name and returns a short line of text. That makes the existing greeting a good model.</p>
+        <summary aria-describedby="follow-a-command-title"><span class="show">Read here</span><span class="hide">Close article</span></summary>
+        <div class="prose"><p>Imagine adding a farewell to a command-line interface (CLI) that already greets people. The new command takes a name and returns a short line of text. That makes the existing greeting a good model.</p>
 <p>I start by looking for the exact words a user sees. Searching for “Hello, Ada!” in tiny-cli leads to the test. It tells me which arguments reach the program. I can now search for greet and see how the command name connects to a function.</p>
 <p>Next I try the command without a name. The greeting still works. That raises a design question for the new command. Should an empty farewell use the same default, or should it ask for a name? I’d settle that in a test before writing the handler.</p>
-<p>The order I use to discover the code differs from the order I’d show a new contributor. Once I know the route, I can explain it from the command name through the handler to the test. Each step answers the question raised by the previous one.</p>
-          <a class="inline cta" href="/projects/#repo-guide"><span>Explore Repo Guide</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+<p>The order I use to discover the code differs from the order I’d show a new contributor. Once I know the route, I can explain it from the command name through the handler to the test. Each step answers the question raised by the previous one.</p><a class="inline cta" href="/projects/#repo-guide"><span>Explore Repo Guide</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-        </div>
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
       </details>
     </div></article>
-<article class="panel" id="trace-before-agent"><div class="narrow">
-      <div class="cap"><span>Project retrospective</span><i class="divider" aria-hidden="true"></i>30 Dec 2026</div>
-      <h2 id="trace-before-agent-title">Why Repo Guide starts with one command</h2>
+<article class="panel" id="trace-before-agent" data-note><div class="narrow">
+      <div class="cap"><span>Project retrospective</span><i class="divider" aria-hidden="true"></i>Galen · 30 Dec 2026</div>
+      <h2 id="trace-before-agent-title"><a class="story-title" href="/writing/trace-before-agent/">Why Repo Guide starts with one command</a></h2>
       <p class="intro">A runnable example made it easier to spot what a citation can actually prove.</p>
       <details class="excerpt">
-        <summary aria-describedby="trace-before-agent-title"><span class="show">Read article</span><span class="hide">Close article</span></summary>
-        <div class="prose">
-          <p>My first sketch of Repo Guide was a question and three headings. Registration, implementation and tests sounded like useful stops. They left the reader with a practical problem. What should I check when I get there?</p>
+        <summary aria-describedby="trace-before-agent-title"><span class="show">Read here</span><span class="hide">Close article</span></summary>
+        <div class="prose"><p>My first sketch of Repo Guide was a question and three headings. Registration, implementation and tests sounded like useful stops. They left the reader with a practical problem. What should I check when I get there?</p>
 <p>The tiny-cli example makes that question concrete. Take the greeting “Hello, Ada!” A reference to the handler explains the punctuation and the name. To show that the command actually reaches that handler, I also need the lookup that connects the two.</p>
 <p>I kept the example small enough to inspect all three files. You can change the name, compare the result with the test and look for the default in the handler. That gives another reader a way to challenge the explanation.</p>
-<p>The next case I’d add is a command whose handler has a different name. A search for the command word might find the registration and miss the implementation. That’s a useful place to test whether an agent can follow a reference.</p>
-          <a class="inline cta" href="/projects/#repo-guide"><span>Explore Repo Guide</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+<p>The next case I’d add is a command whose handler has a different name. A search for the command word might find the registration and miss the implementation. That’s a useful place to test whether an agent can follow a reference.</p><a class="inline cta" href="/projects/#repo-guide"><span>Explore Repo Guide</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-        </div>
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
       </details>
     </div></article>
-<article class="panel" id="evidence-boundary"><div class="narrow">
-      <div class="cap"><span>Architecture analysis</span><i class="divider" aria-hidden="true"></i>30 Dec 2026</div>
-      <h2 id="evidence-boundary-title">What happens when a test is missing?</h2>
+<article class="panel" id="evidence-boundary" data-note><div class="narrow">
+      <div class="cap"><span>Architecture analysis</span><i class="divider" aria-hidden="true"></i>Galen · 30 Dec 2026</div>
+      <h2 id="evidence-boundary-title"><a class="story-title" href="/writing/evidence-boundary/">What happens when a test is missing?</a></h2>
       <p class="intro">A repository assistant needs to keep track of which files it was able to read.</p>
       <details class="excerpt">
-        <summary aria-describedby="evidence-boundary-title"><span class="show">Read article</span><span class="hide">Close article</span></summary>
-        <div class="prose">
-          <p>Suppose an assistant finds a function and a command that calls it. It searches for the command name in two files, sees no test and answers, “There are no tests.” The search could have missed a test that calls the function directly.</p>
+        <summary aria-describedby="evidence-boundary-title"><span class="show">Read here</span><span class="hide">Close article</span></summary>
+        <div class="prose"><p>Suppose an assistant finds a function and a command that calls it. It searches for the command name in two files, sees no test and answers, “There are no tests.” The search could have missed a test that calls the function directly.</p>
 <p>I’d split the work into retrieval and review. Retrieval records the revision, files inspected and line ranges returned. Review checks each proposed citation against that record. A citation outside the returned ranges goes back for another read.</p>
 <p>Even a valid range can support the wrong claim. A test for a greeting with a name says little about what happens when the name is missing. A reviewer still needs to compare the inputs and the assertion with the claim.</p>
-<p>If the search budget runs out, the answer can still be useful. “I found the registration and handler. I couldn’t find a test in the two files I checked.” A maintainer can now suggest an integration test directory or point out a different entry point.</p>
-          <a class="inline cta" href="/ai-engineering/#evaluation"><span>Read the evaluation plan</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+<p>If the search budget runs out, the answer can still be useful. “I found the registration and handler. I couldn’t find a test in the two files I checked.” A maintainer can now suggest an integration test directory or point out a different entry point.</p><a class="inline cta" href="/ai-engineering/#evaluation"><span>Read the evaluation plan</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-        </div>
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
       </details>
     </div></article></main>
   <footer class="site-footer">
