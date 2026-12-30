@@ -7,11 +7,11 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8k4JszixZ8xsd3f5EeXzYNgIdtvUoD2rxS4f6ixRrg4='; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Open Source — AI Engineer</title>
-  <meta name="description" content="Explore public AI engineering projects and their contribution guides. Follow a computed value in my-mini-vue through a specific commit and its tests.">
+  <meta name="description" content="Run open-source AI engineering examples locally, inspect their tests and learn how to contribute a reproducible case.">
   <link rel="canonical" href="https://gjmhandsome.github.io/open-source/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Open Source — AI Engineer">
-  <meta property="og:description" content="Explore public AI engineering projects and their contribution guides. Follow a computed value in my-mini-vue through a specific commit and its tests.">
+  <meta property="og:description" content="Run open-source AI engineering examples locally, inspect their tests and learn how to contribute a reproducible case.">
   <meta property="og:url" content="https://gjmhandsome.github.io/open-source/">
   <meta property="og:image" content="https://gjmhandsome.github.io/share.png">
   <meta property="og:image:width" content="1200">
@@ -105,32 +105,6 @@
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </article></div></section>
-  <section class="panel layout" id="my-mini-vue">
-    <div>
-      <div class="cap"><span>GitHub</span><i class="divider" aria-hidden="true"></i>Personal study</div>
-      <h2 class="question">my-mini-vue</h2>
-      <p class="intro">In this TypeScript study I added computed values and a test for when they should update.</p>
-      <div class="links">
-        <a class="inline cta" href="https://github.com/gjmhandsome/my-mini-vue"><span>View repository</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
-     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        <a class="inline cta" href="https://github.com/gjmhandsome/my-mini-vue/commit/949fe5987e672031f58a48161a4eeb0944a15363"><span>Review my commit</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
-     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-      </div>
-    </div>
-    <div class="stack">
-      <h3>When does the getter run?</h3>
-      <p>Start with the test at revision <code>949fe59</code>. The first read calls the getter. Read again and it reuses the cached value.</p>
-      <a class="inline" href="https://github.com/gjmhandsome/my-mini-vue/blob/949fe5987e672031f58a48161a4eeb0944a15363/src/reactivity/tests/computed.spec.ts#L17-L47"><span>computed.spec.ts · lines 17–47</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
-     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-      <p>Now change <code>value.foo</code>. The getter waits until the next read. Follow the <code>_dirty</code> flag in <code>get value()</code> to see how it decides when to compute again.</p>
-      <a class="inline" href="https://github.com/gjmhandsome/my-mini-vue/blob/949fe5987e672031f58a48161a4eeb0944a15363/src/reactivity/computed.ts#L7-L20"><span>computed.ts · lines 7–20</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
-     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-    </div>
-  </section>
   <section class="panel layout">
     <div>
       <div class="cap"><span>Repo Guide</span><i class="divider" aria-hidden="true"></i>tiny-cli v1</div>
@@ -145,15 +119,15 @@
   <section class="panel layout">
     <h2>Contributing</h2>
     <div class="stack">
-      <p>The <code>my-mini-vue</code> repository is a personal study. It’s public on GitHub and has no listed license.</p>
+      <p>Start with the smallest example that reproduces the behavior. Include the command, the version and what you expected to happen. Keep private code and credentials out of the report.</p>
       <p>Feedback on the examples is welcome. Send a test case by email so I can try it locally.</p>
       <div class="links">
         <a class="inline" href="/contact/"><span>Share a counterexample</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-        <a class="inline" href="https://github.com/gjmhandsome?tab=repositories"><span>Browse repositories</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+        <a class="inline" href="/projects/"><span>Explore the examples</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
     </div>
   </section></main>
