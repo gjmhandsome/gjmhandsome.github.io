@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Trace Review · AgentLab by Galen</title>
+  <meta name="author" content="Galen">
+  <meta name="description" content="Review an AgentLab run in your browser. Follow parallel tasks, see which dependency finished late and check whether the editor waited for approval.">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMxNjIzMzkiLz4KICA8cGF0aCBkPSJNMTEgMTJoNWM2IDAgMyA4IDkgOGg1TTExIDI4aDVjNiAwIDMtOCA5LThoNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTdlY2RlIiBzdHJva2Utd2lkdGg9IjIuNiIvPgogIDxnIGZpbGw9IiNmNmY4ZmYiPjxjaXJjbGUgY3g9IjEwIiBjeT0iMTIiIHI9IjMuNSIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iMjgiIHI9IjMuNSIvPjwvZz4KICA8cGF0aCBkPSJNMjQgMjBsNS01IDUgNS01IDV6IiBmaWxsPSIjNzhlNWNlIi8+Cjwvc3ZnPgo=" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./start.js"></script>
+</head>
+<body>
+  <a class="skip" href="#review">Skip to review</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="https://github.com/gjmhandsome/agentlab"><img src="./mark.svg" alt="" width="34" height="34">AgentLab</a>
+      <span class="section-name">Trace Review</span>
+      <nav aria-label="Tools">
+        <button class="plain" id="help">Guide</button>
+        <a class="source" href="https://github.com/gjmhandsome/agentlab/tree/main/web">Source ↗</a>
+        <button class="primary" id="import">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v3h16v-3M12 15V4m-5 5 5-5 5 5"/></svg>Open trace
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="review" tabindex="-1">
+    <noscript>This viewer needs JavaScript. You can run <code>node review.ts trace.json</code> in the <a href="https://github.com/gjmhandsome/agentlab">AgentLab repository</a>.</noscript>
+    <div class="title">
+      <div><h1>Trace Review</h1><p class="muted">Check task dependencies and approval order.</p></div>
+      <div role="group" aria-label="Sample traces" id="samples">
+        <button data-sample="approved">Approved</button>
+        <button data-sample="reordered">Reordered</button>
+        <button data-sample="serial">Serial</button>
+        <button data-sample="rejected">Rejected</button>
+        <button data-sample="early">Early approval</button>
+      </div>
+    </div>
+    <section id="verdict" class="panel" aria-label="Trace result">
+      <div class="signal" aria-hidden="true"></div>
+      <div role="status" aria-atomic="true">
+        <h2 id="headline">Opening sample…</h2>
+        <p id="description"></p>
+      </div>
+      <button id="jump" class="secondary" hidden>Show issue</button>
+    </section>
+    <div class="workspace">
+      <section id="map" class="panel" aria-label="Trace diagram">
+        <div class="pad strip">
+          <div><h2>Event order</h2><p class="muted" id="stats"></p></div>
+          <div class="controls">
+            <button class="square" id="previous" aria-label="Previous event">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+            <output id="counter" aria-label="Event position"></output>
+            <button class="square" id="next" aria-label="Next event">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="tracks" id="tracks" role="group" aria-label="Events by task. Use left and right arrow keys to move."></div>
+        <div class="legend pad">
+          <span><i class="shape task"></i>Task</span><span><i class="shape agent"></i>Agent</span>
+          <span><i class="shape tool"></i>Tool</span><span><i class="shape approval"></i>Approval</span>
+          <span><i class="shape issue"></i>Violation</span>
+          <span class="axis-label">Sequence, no time scale</span>
+        </div>
+      </section>
+      <aside id="inspector" class="panel" aria-label="Selected event">
+        <div class="pad">
+          <p class="eyebrow" id="index">Event details</p>
+          <h2 id="kind"></h2>
+          <p id="summary"></p>
+          <div id="parents"></div>
+          <a id="timing" hidden>Inspect timing in Spanfold ↗</a>
+        </div>
+      </aside>
+    </div>
+    <section class="panel" aria-label="All trace events" id="log">
+      <div class="pad strip">
+        <h2>Event log</h2>
+        <div class="filters">
+          <label><span class="sr">Filter by task</span><select id="filter"><option value="">All tasks</option></select></label>
+          <label class="check"><input type="checkbox" id="only">Approvals only</label>
+        </div>
+      </div>
+      <div class="table-head row" aria-hidden="true"><span>No.</span><span>Task</span><span>Event</span><span>Observation</span></div>
+      <div id="rows"></div>
+      <div class="pad strip pages">
+        <output id="range" aria-live="polite"></output>
+        <div class="controls"><button class="secondary" id="back">Previous</button><button class="secondary" id="forward">Next</button></div>
+      </div>
+    </section>
+    <footer>
+      <span>Local processing · No upload or storage</span>
+      <div><button class="plain" id="saveTrace">Save trace</button><button class="plain" id="saveReport">Save report</button></div>
+    </footer>
+  </main>
+  <dialog id="load" aria-labelledby="load-title">
+    <div class="strip"><h2 id="load-title">Open a trace</h2><button class="plain close" aria-label="Close import">Close</button></div>
+    <p>Use an AgentLab trace up to 1 MiB. Only task IDs, dependencies, approval flags, the run status and event order are needed.</p>
+    <pre><code>node examples/demo.ts --approve --export &gt; trace.json</code></pre>
+    <label class="drop" id="drop">Choose a JSON file or drop it here<input type="file" accept=".json,application/json" id="file"></label>
+    <label for="pasted">Or paste trace JSON</label>
+    <textarea id="pasted" autocorrect="off" spellcheck="false" rows="5" placeholder='{"schema":"agentlab.trace.v1", …}'></textarea>
+    <p class="problem" id="error" role="alert"></p>
+    <div class="actions"><button class="primary" id="apply">Review pasted trace</button></div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="strip"><h2 id="guide-title">Reading a trace</h2><button class="plain close" aria-label="Close guide">Close</button></div>
+    <p>Each column is one event. Select a mark or use the arrow keys to step through the run. For long runs the chart shows the tasks in the visible slice. The log can filter the entire trace.</p>
+    <p><strong>Approved and Reordered</strong> are two valid recordings. The engine and tool registry lookups finish in opposite orders. Both finish before approval is requested at event 13.</p>
+    <p><strong>Serial</strong> runs one lookup at a time. For Approved and Serial you can inspect the same recording in Spanfold to measure overlap. The link opens a bundled public sample and carries no trace data.</p>
+    <p><strong>Rejected</strong> stops the editor. Its order is valid even though AgentLab marks the run as failed. <strong>Early approval</strong> is a deliberately altered copy that requests approval one event too soon.</p>
+    <p>The reviewer checks task starts, dependencies, approvals, terminal states and run status against the supplied plan. It cannot verify the plan, the content of a tool call or the identity of a reviewer.</p>
+    <p>Your file stays in this tab. Use public task labels when sharing a report.</p>
+    <a href="https://github.com/gjmhandsome/agentlab/blob/main/docs/trace-review.md">File format and CLI guide ↗</a>
+  </dialog>
+</body>
+</html>

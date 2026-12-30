@@ -88,8 +88,8 @@
   </header>
   <article class="panel layout" id="agentlab">
     <div><div class="cap"><span>AgentLab</span><i class="divider" aria-hidden="true"></i>TypeScript · MIT</div>
-      <h2 class="question">Where is a tool call checked?</h2>
-      <p class="intro">A multi-agent playground for following a task from the first tool call to a human decision. The demo traces two classes in its own TypeScript source.</p>
+      <h2 class="question">Did the editor wait for both lookups?</h2>
+      <p class="intro">Two tasks read source files in parallel. The editor needs both results and permission to proceed. Trace Review checks a recording against those dependencies.</p>
       <a class="inline cta" href="https://github.com/gjmhandsome/agentlab"><span>View AgentLab on GitHub</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><section class="replay" aria-labelledby="replay-title" id="handoff">
@@ -120,7 +120,7 @@
   </section>
     </div>
     <div class="stack">
-      <ol role="list" class="steps"><li><span class="num" aria-hidden="true">01</span><div><h3>Locate</h3><p>Find where an agent receives its tools.</p></div></li><li><span class="num" aria-hidden="true">02</span><div><h3>Review</h3><p>Trace the check that runs before a tool is called.</p></div></li><li><span class="num" aria-hidden="true">03</span><div><h3>Approve</h3><p>Inspect both references before the editor combines them.</p></div></li></ol>
+      <ol role="list" class="steps"><li><span class="num" aria-hidden="true">01</span><div><h3>Trace the reads</h3><p>Two agents look up where a tool is assigned and where its arguments are checked.</p></div></li><li><span class="num" aria-hidden="true">02</span><div><h3>Test the boundary</h3><p>Swap the two completion orders. Both are valid. Move the approval request one event earlier and the checker flags it.</p></div></li><li><span class="num" aria-hidden="true">03</span><div><h3>Measure the overlap</h3><p>Open the approved run in Spanfold. The reads overlapped for about 400 µs, yet this run took longer than the serial example.</p></div></li></ol>
       <p>The demo runs locally with three scripted agents. Approval lasts for the current process. An optional model can add commentary after review.</p>
       <p>From the repository root with Node.js 24.12 or later, run <code>node examples/demo.ts --review --trace</code>.</p>
       <div class="links">
@@ -130,7 +130,11 @@
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
      aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="/writing/#tool-call-checks"><span>Read the trace analysis</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
-     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="inline" href="/trace-review/"><span>Open Trace Review</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="inline" href="https://gjmhandsome.github.io/spanfold/#agentlab-parallel"><span>See the same run in Spanfold</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
     </div>
   </article><article class="panel layout" id="spanfold">

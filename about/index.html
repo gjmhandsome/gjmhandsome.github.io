@@ -8,11 +8,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8k4JszixZ8xsd3f5EeXzYNgIdtvUoD2rxS4f6ixRrg4='; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>About · Galen</title>
   <meta name="author" content="Galen">
-  <meta name="description" content="An AI Engineer’s approach to developer tools, from choosing a small task to checking how agents explain their answers.">
+  <meta name="description" content="Galen’s path from frontend infrastructure and developer platforms to four years of architecture in financial services and today’s agent tools.">
   <link rel="canonical" href="https://gjmhandsome.github.io/about/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="About · Galen">
-  <meta property="og:description" content="An AI Engineer’s approach to developer tools, from choosing a small task to checking how agents explain their answers.">
+  <meta property="og:description" content="Galen’s path from frontend infrastructure and developer platforms to four years of architecture in financial services and today’s agent tools.">
   <meta property="og:url" content="https://gjmhandsome.github.io/about/">
   <meta property="og:image" content="https://gjmhandsome.github.io/share.png">
   <meta property="og:image:width" content="1200">
@@ -65,11 +65,27 @@
     </button>
   </div>
 </header>
-  <main class="wrap" id="main" tabindex="-1"><header class="lead"><h1>About</h1><p class="intro">I’m Galen. I build tools that help developers check what an agent actually did.</p></header>
+  <main class="wrap" id="main" tabindex="-1"><header class="lead"><h1>About</h1><p class="intro">I’m Galen. I build tools that help developers inspect an agent’s work and decide when to let it continue.</p></header>
+  <section class="panel layout">
+    <div>
+      <div class="cap"><span>Engineering background</span></div>
+      <h2 class="question">From developer platforms to agent tools</h2>
+    </div>
+    <div class="prose">
+      <p>I worked on frontend infrastructure and developer platforms at a leading internet company. I then spent four years working on infrastructure and platform architecture in financial services.</p>
+      <p>One question connects that work with the tools I build today. When a system asks someone to approve an action, what has already happened?</p>
+      <p>In AgentLab, two tasks have already read the source files when the prompt appears. Rejecting the request stops the editor. It cannot undo those reads.</p>
+      <div class="links"><a class="inline" href="/trace-review/"><span>Check the event order</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="inline" href="https://gjmhandsome.github.io/spanfold/#agentlab-parallel"><span>Inspect the timing</span> <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+     aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    </div>
+  </section>
   <section class="panel layout">
     <div>
       <div class="cap"><span>AI Agent Developer</span></div>
-      <h2 class="question">Where do I start?</h2>
+      <h2 class="question">How I read a new project</h2>
     </div>
     <div class="prose">
       <p>When I open an unfamiliar project, I look for one small change I can follow from start to finish. The test often tells me what the author meant more plainly than the function name does.</p>
